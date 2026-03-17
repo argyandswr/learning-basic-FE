@@ -1,0 +1,80 @@
+document.addEventListener("DOMContentLoaded", function () {
+  const inputMaxLengthOnLoad = document.getElementById("inputNama").maxLength;
+  document.getElementById("sisaKarakter").innerText = inputMaxLengthOnLoad;
+
+  document.getElementById("inputNama").addEventListener("input", function () {
+    const jumlahKarakterDiketik =
+      document.getElementById("inputNama").value.length;
+    const jumlahKarakterMaksimal =
+      document.getElementById("inputNama").maxLength;
+
+    console.log("jumlahKarakterDiketik: ", jumlahKarakterDiketik);
+    console.log("jumlahKarakterMaksimal: ", jumlahKarakterMaksimal);
+    const sisaKarakterUpdate = jumlahKarakterMaksimal - jumlahKarakterDiketik;
+    document.getElementById("sisaKarakter").innerText =
+      sisaKarakterUpdate.toString();
+
+    if (sisaKarakterUpdate === 0) {
+      document.getElementById("sisaKarakter").innerText =
+        "Batas maksimal tercapai!";
+    } else if (sisaKarakterUpdate <= 5) {
+      document.getElementById("notifikasiSisaKarakter").style.color = "red";
+    } else {
+      document.getElementById("notifikasiSisaKarakter").style.color = "black";
+    }
+  });
+
+  // munculin notifikasi sisa karakter kalo kita lagi mengisi input nama
+  document.getElementById("inputNama").addEventListener("focus", function () {
+    console.log("inputNama: focus");
+    document.getElementById("notifikasiSisaKarakter").style.visibility =
+      "visible";
+  });
+
+  // membuat notifikasi sisaKarakter hilang lagi setelah selesai dari inputNama
+  document.getElementById("inputNama").addEventListener("blur", () => {
+    console.log("inputNama: blur");
+    document.getElementById("notifikasiSisaKarakter").style.visibility =
+      "hidden";
+  });
+
+  // button submit active ketika mengisi captcha dengan benar
+  document.getElementById("inputCaptcha").addEventListener("change", () => {
+    console.log("inputCaptcha: change");
+
+    const inputCaptcha = document.getElementById("inputCaptcha").value;
+    const btnSubmit = document.getElementById("submitButton");
+
+    if (inputCaptcha === "PRNU") {
+      btnSubmit.removeAttribute("disabled");
+    } else {
+      btnSubmit.setAttribute("disabled", "");
+    }
+  });
+
+  // ngasih tau kalo berhasil copy sesuatu
+  document.getElementById('inputCopy').addEventListener('copy', () => {
+    alert("Anda telah men-copy sesuatu...");
+  }); 
+
+  // ngasih tau kalo kita abis paste sesuatu 
+  document.getElementById('inputPaste').addEventListener('paste', () => {
+    alert("Anda telah mem-paste sebuah teks...");
+  });
+
+  // Validasi sebelum form-nya dikirim
+  document
+    .getElementById("formDataDiri")
+    .addEventListener("submit", (event) => {
+      const inputCaptcha = document.getElementById("inputCaptcha").value;
+
+      if (inputCaptcha === "PRNU") {
+        alert("Selamat! Captcha Anda lolos :D");
+      } else {
+        alert("Captcha Anda belum tepat :(");
+        document.getElementById("submitButton").setAttribute("disabled", "");
+      }
+
+      event.preventDefault();
+    });
+});
